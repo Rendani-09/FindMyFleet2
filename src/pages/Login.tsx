@@ -12,10 +12,8 @@ export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  // Hardcoded demo credentials
   const demoEmail = import.meta.env.DEV ? import.meta.env.VITE_DEMO_EMAIL : undefined;
   const demoPassword = import.meta.env.DEV ? import.meta.env.VITE_DEMO_PASSWORD : undefined;
-
 
   // Core login logic extracted so demo button can call it programmatically
   const performLogin = async (inEmail: string, inPassword: string) => {
@@ -60,12 +58,12 @@ export default function Login() {
     await performLogin(email, password);
   };
 
-  const useDemo = async (submit = true) => {
-    if (!demoEmail) return;
+  const signInWithDemo = async (submit = true) => {
+    if (!demoEmail || !demoPassword) return;
     setEmail(demoEmail);
-    setPassword(demoPassword ?? "");
+    setPassword(demoPassword);
     if (submit) {
-      await performLogin(demoEmail, demoPassword ?? "");
+      await performLogin(demoEmail, demoPassword);
     }
   };
 
@@ -114,10 +112,10 @@ export default function Login() {
               Sign In
             </Button>
 
-            {/* Demo buttons: only shown when VITE_DEMO_EMAIL is set (keep credentials out of repo) */}
-            {demoEmail && (
+            {/* Demo buttons require an explicitly configured demo account. */}
+            {demoEmail && demoPassword && (
               <div className="mt-3">
-                <Button type="button" variant="secondary" className="w-full h-10" onClick={() => useDemo(true)}>
+                <Button type="button" variant="secondary" className="w-full h-10" onClick={() => signInWithDemo(true)}>
                   Sign in with demo account
                 </Button>
               </div>
